@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PreMium Nexus Quiz Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e3a8a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --background: #f0f9ff;
+            --card-bg: #ffffff;
+            --text-primary: #1e3a8a;
+            --text-secondary: #4b5563;
+            --border-radius: 6px;
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.2s ease;
+            --compact-spacing: 4px;
+        }
+
+        .dark-mode {
+            --primary: #3b82f6;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --light: #1e293b;
+            --dark: #f1f5f9;
+            --background: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            animation: pulse 15s infinite linear;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo p {
+            font-weight: 500;
+            font-size: 0.7rem;
+            opacity: 0.9;
+        }
+
+        .header-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-content h1 {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #ffd700;
+        }
+
+        .header-content p {
+            font-size: 0.7rem;
+            line-height: 1.3;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+
+        .menu-toggle span {
+            width: 20px;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: var(--transition);
+            position: relative;
+            transform-origin: center;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(4px, 4px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Navigation Styles */
+        .nav-container {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .nav-header h2 {
+            font-size: 1rem;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: none;
+            width: 36px;
+            height: 18px;
+            border-radius: 18px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 2px;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle span {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            position: absolute;
+            transition: var(--transition);
+            left: 2px;
+        }
+
+        .theme-toggle.dark span {
+            left: calc(100% - 16px);
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 8px;
+            background: var(--card-bg);
+            border: none;
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Panel Styles */
+        .panel {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .panel-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .panel-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #0da271;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0da271;
+            transform: translateY(-1px);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-1px);
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 3px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.7rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 0.7rem;
+            background: var(--light);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: 8px;
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .grid-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Preview Styles */
+        .preview-container {
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .preview-header {
+            background: var(--primary);
+            color: white;
+            padding: 6px 8px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.7rem;
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        /* Status Messages */
+        .status-message {
+            padding: 6px 8px;
+            border-radius: var(--border-radius);
+            margin: 6px 0;
+            font-size: 0.7rem;
+            display: none;
+        }
+
+        .status-success {
+            background: #e6f7ee;
+            color: #0a5c36;
+            border: 1px solid #a3e9c4;
+        }
+
+        .status-error {
+            background: #fde8e8;
+            color: #9b1c1c;
+            border: 1px solid #f9acac;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 15px 0;
+            margin-top: auto;
+            font-size: 0.7rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 10px;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-8px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Settings on Main Page */
+        .settings-panel {
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .settings-panel.active {
+            display: block;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+        }
+
+        .color-picker-container {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .color-preview {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            border: 1px solid #ddd;
+        }
+
+        /* Welcome Animation - Enhanced */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1e3a8a, #1a56db);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        .welcome-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-content h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 2.5s infinite;
+        }
+
+        .welcome-content p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            opacity: 0.9;
+        }
+
+        .welcome-logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            animation: pulseWelcome 1.5s infinite;
+        }
+
+        @keyframes pulseWelcome {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -100% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* MCQ preview styles */
+        .mcq-preview {
+            padding: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .preview-question {
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .preview-question-text {
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+        }
+
+        .preview-options {
+            margin-left: 10px;
+        }
+
+        .preview-option {
+            margin-bottom: 3px;
+            font-size: 0.7rem;
+        }
+
+        .preview-correct {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .preview-reasoning {
+            margin-top: 6px;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+        }
+
+        /* Stats Panel */
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .stat-item {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-action-btn {
+            padding: 4px 6px;
+            border-radius: var(--border-radius);
+            background: var(--card-bg);
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.6rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quick-action-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .main-nav {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: var(--card-bg);
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow);
+                padding: 8px;
+                z-index: 100;
+                width: 180px;
+                display: none;
+            }
+            
+            .main-nav.active {
+                display: flex;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 6px;
+            }
+            
+            header {
+                padding: 8px;
+            }
+            
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .panel {
+                padding: 8px;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 4px;
+            }
+            
+            .panel-actions {
+                flex-direction: column;
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-content {
+                padding: 15px;
+                margin: 10px;
+            }
+            
+            .welcome-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .welcome-content p {
+                font-size: 0.8rem;
+            }
+            
+            .welcome-logo {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Enhanced Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.4s ease forwards;
+        }
+        
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .scale-in {
+            animation: scaleIn 0.3s ease forwards;
+        }
+        
+        /* Feature Indicators */
+        .feature-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .feature-item {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Animation -->
+    <div class="welcome-overlay" id="welcome-overlay">
+        <div class="welcome-content scale-in">
+            <div class="welcome-logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>Welcome to PreMium Nexus Quiz Generator</h2>
+            <p>Create professional quizzes with our advanced tool. Generate complete quizzes from your MCQs or combine existing code to build interactive assessments.</p>
+            <button class="btn btn-primary" id="start-btn" style="padding: 8px 16px; font-size: 0.9rem;">
+                Get Started <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <button class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <div class="logo">
+                <h1>PreMium Nexus Testing Service</h1>
+                <p>Excellence in Educational Assessment</p>
+            </div>
+            
+            <div class="header-content">
+                <h1>Advanced Quiz Generator Tool</h1>
+                <p>Create interactive quizzes by combining HTML/CSS with JavaScript or generating complete JavaScript code from MCQs</p>
+            </div>
+        </header>
+
+        <div class="nav-container">
+            <div class="nav-header">
+                <h2>Navigation</h2>
+                <button class="theme-toggle" id="theme-toggle">
+                    <span></span>
+                </button>
+            </div>
+            
+            <div class="main-nav" id="main-nav">
+                <button class="nav-btn active" data-tab="combine">
+                    <i class="fas fa-code-merge"></i>
+                    <span>Combine Code</span>
+                </button>
+                <button class="nav-btn" data-tab="generate">
+                    <i class="fas fa-gears"></i>
+                    <span>Generate from MCQs</span>
+                </button>
+                <button class="nav-btn" data-tab="preview">
+                    <i class="fas fa-eye"></i>
+                    <span>Preview Quiz</span>
+                </button>
+                <button class="nav-btn" id="settings-toggle">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings Panel on Main Page -->
+        <div class="settings-panel panel" id="settings-panel">
+            <div class="panel-header">
+                <h3 class="panel-title"><i class="fas fa-cog"></i> Quiz Settings</h3>
+                <button class="btn btn-success" id="save-settings-btn">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+            
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label for="quiz-id-js">Quiz ID</label>
+                    <input type="text" id="quiz-id-js" value="PreMium-001" placeholder="Enter quiz ID">
+                </div>
+                
+                <div class="form-group">
+                    <label for="quiz-subject-js">Quiz Subject</label>
+                    <input type="text" id="quiz-subject-js" value="English Grammar" placeholder="Enter quiz subject">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dev-password-js">Developer Password</label>
+                    <input type="text" id="dev-password-js" value="Dev-PDA-001" placeholder="Enter developer password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="student-password-js">Student Password</label>
+                    <input type="text" id="student-password-js" value="Student-001" placeholder="Enter student password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="academy-name-js">Academy Name</label>
+                    <input type="text" id="academy-name-js" value="PreMium Nexus Testing Service" placeholder="Enter academy name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="payment-number-js">Payment Number</label>
+                    <input type="text" id="payment-number-js" value="923247012882" placeholder="Enter payment number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="payment-account-js">Payment Account Holder</label>
+                    <input type="text" id="payment-account-js" value="Account Holder Name" placeholder="Enter account holder name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="website-link-js">Website Link</label>
+                    <input type="text" id="website-link-js" value="https://premiumdoctoracademy.com" placeholder="Enter website link">
+                </div>
+                
+                <div class="form-group">
+                    <label for="whatsapp-contact-js">WhatsApp Contact</label>
+                    <input type="text" id="whatsapp-contact-js" value="923247012882" placeholder="Enter WhatsApp contact">
+                </div>
+                
+                <div class="form-group">
+                    <label for="whatsapp-community-js">WhatsApp Community</label>
+                    <input type="text" id="whatsapp-community-js" value="https://whatsapp.com/channel/0029VbBCnMDHAdNVl9hGKJ3B" placeholder="Enter WhatsApp community">
+                </div>
+                
+                <div class="form-group">
+                    <label for="time-per-mcq-js">Time Per MCQ (seconds)</label>
+                    <input type="number" id="time-per-mcq-js" value="60" min="10">
+                </div>
+                
+                <div class="form-group">
+                    <label for="mark-per-mcq-js">Mark Per MCQ</label>
+                    <input type="number" id="mark-per-mcq-js" value="4" min="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="negative-marking-js">Negative Marking</label>
+                    <input type="number" id="negative-marking-js" value="1" min="0" step="0.5">
+                </div>
+                
+                <div class="form-group">
+                    <label for="appscript-url-js">Apps Script URL</label>
+                    <input type="text" id="appscript-url-js" value="https://script.google.com/macros/s/AKfycbyt_Ui7bwAl-tGKvonneZbOkYYo6zRlxOhRvCVISSbnX8DGKgpqmrjQ-soQdPBzXM8/exec" placeholder="Enter Apps Script Web App URL">
+                </div>
+                
+                <div class="form-group">
+                    <label for="primary-color">Primary Color</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="primary-color" value="#1a56db">
+                        <div class="color-preview" id="primary-color-preview" style="background-color: #1a56db;"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="secondary-color">Secondary Color</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="secondary-color" value="#0ea5e9">
+                        <div class="color-preview" id="secondary-color-preview" style="background-color: #0ea5e9;"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="accent-color">Accent Color</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="accent-color" value="#10b981">
+                        <div class="color-preview" id="accent-color-preview" style="background-color: #10b981;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-item">
+                <div class="stat-value" id="total-questions">0</div>
+                <div class="stat-label">Total Questions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="js-lines">0</div>
+                <div class="stat-label">JS Lines</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="html-lines">0</div>
+                <div class="stat-label">HTML Lines</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="css-lines">0</div>
+                <div class="stat-label">CSS Lines</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-action-btn" id="import-questions">
+                <i class="fas fa-file-import"></i> Import Questions
+            </button>
+            <button class="quick-action-btn" id="export-js">
+                <i class="fas fa-file-export"></i> Export JS
+            </button>
+            <button class="quick-action-btn" id="export-html">
+                <i class="fas fa-file-export"></i> Export HTML
+            </button>
+            <button class="quick-action-btn" id="clear-all">
+                <i class="fas fa-trash"></i> Clear All
+            </button>
+            <button class="quick-action-btn" id="validate-code">
+                <i class="fas fa-check-circle"></i> Validate Code
+            </button>
+            <button class="quick-action-btn" id="minify-js">
+                <i class="fas fa-compress"></i> Minify JS
+            </button>
+        </div>
+
+        <div class="tab-content active" id="combine-tab">
+            <div class="panel fade-in">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-code"></i> Combine HTML/CSS & JavaScript</h3>
+                    <div class="panel-actions">
+                        <button class="btn btn-primary" id="merge-btn">
+                            <i class="fas fa-code-merge"></i> Merge Code
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-html5"></i>
+                            <h4 class="card-title">HTML & CSS Code</h4>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="html-css-input">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PreMium Nexus Testing Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 3px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            color: #1e3a8a;
+            font-size: 11px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2px;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            display: none;
+            position: relative;
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Reusable UI Elements */
+        .promo-banner {
+            background: linear-gradient(135deg, #1e3a8a, #1a56db);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 0.6rem;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #ffd700;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+        }
+
+        .form-group {
+            margin-bottom: 8px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 2px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.7rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 6px 9px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 5px;
+            font-size: 0.7rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 30px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(245, 158, 11, 0.2);
+        }
+
+        .btn-pink {
+            background: var(--gradient-pink);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-pink:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(236, 72, 153, 0.2);
+        }
+
+        .btn-teal {
+            background: var(--gradient-teal);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-teal:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(20, 184, 166, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 5px 7px;
+            border-radius: 3px;
+            margin-top: 6px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        /* Main Page */
+        .main-page-buttons {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* Quiz Access Section */
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* Payment Section */
+        .payment-info {
+            background: #f0f9ff;
+            border-radius: 5px;
+            padding: 10px;
+            border: 1px solid var(--light-blue);
+            margin-bottom: 8px;
+        }
+
+        .payment-info h3 {
+            font-size: 0.8rem;
+            color: var(--dark-blue);
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .payment-info p {
+            font-size: 0.7rem;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .payment-info span {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .acknowledgment-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        /* Quiz Section */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.7rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 3px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-blue);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(14px, 1fr));
+            gap: 3px;
+            margin-bottom: 8px;
+        }
+
+        .question-nav-item {
+            width: 14px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 0.5rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-nav-item.out-of-syllabus {
+            background: var(--gradient-red);
+            color: white;
+            border-color: var(--accent-red);
+        }
+
+        .question-container {
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .option {
+            padding: 5px 8px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.7rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 5px;
+            padding: 8px;
+            margin-top: 8px;
+            display: none;
+            border-left: 3px solid var(--primary-blue);
+            font-size: 0.7rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--dark-blue);
+            font-size: 0.75rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 12px;
+        }
+
+        .nav-btn {
+            padding: 5px 7px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-skip {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-out-of-syllabus {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        /* Results Page */
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 4px 6px;
+            font-size: 0.65rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-blue);
+        }
+
+        .result-card h2 {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 5px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        /* All MCQs Page */
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .all-mcq-item {
+            padding: 10px;
+            border: 1px solid var(--light-blue);
+            border-radius: 8px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.7rem;
+            padding: 4px 6px;
+            border-radius: 4px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 8px;
+            font-size: 0.7rem;
+            color: #4b5563;
+            padding: 8px;
+            background: #f8fafc;
+            border-radius: 4px;
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 6px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .compact-contact-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 5px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .dmc-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .dmc-grades, .dmc-performance-bars {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .dmc-watermark {
+                font-size: 2rem;
+            }
+            
+            .promo-banner {
+                padding: 12px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.8rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.55rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>PreMium Nexus Testing Service</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2>Unlock Your Potential with PreMium Nexus Testing Service</h2>
+                <p>Boost your preparation with PreMium Nexus Testing Service's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2>Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-lock"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3>Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3>Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="checkQuizAccessCode()">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2>Unlock Your Potential with PreMium Nexus Testing Service</h2>
+                <p>Boost your preparation with PreMium Nexus Testing Service's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2>Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label">Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <button class="btn btn-primary" onclick="validateRegistrationForm()">
+                <span>Proceed to Payment</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div id="payment-page" class="page">
+            <div class="promo-banner">
+                <h2>Unlock Your Potential with PreMium Nexus Testing Service</h2>
+                <p>Boost your preparation with PreMium Nexus Testing Service's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2>Payment Details</h2>
+            <p>Please complete the payment to receive your access code</p>
+            
+            <div class="payment-info">
+                <h3>Payment Information</h3>
+                <p>Please make payment through our official payment methods. After payment, you will receive an access code.</p>
+                <p>Contact us on WhatsApp at <a id="payment-whatsapp-link" href="https://wa.me/923247012882" style="color: var(--accent-green); text-decoration: none;">+923247012882</a> for payment details.</p>
+                <p style="margin-top: 8px; font-weight: bold;">Account Holder: <span id="payment-account-holder">Account Holder Name</span></p>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Transaction ID</label>
+                <input type="text" id="transactionId" class="form-input" placeholder="Enter transaction ID">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Your Account Holder Name</label>
+                <input type="text" id="accountHolderName" class="form-input" placeholder="Enter your payment account name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount Sent</label>
+                <input type="number" id="amountSent" class="form-input" placeholder="Enter amount">
+            </div>
+            <div class="acknowledgment-checkbox">
+                <input type="checkbox" id="acknowledgment">
+                <label for="acknowledgment">I acknowledge that I have submitted the correct information and payment.</label>
+            </div>
+            
+            <button class="btn btn-primary" onclick="submitPayment()">
+                <span>Submit Payment Info</span>
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+
+        <div id="quiz-access-page" class="page">
+            <div class="promo-banner">
+                <h2>Unlock Your Potential with PreMium Nexus Testing Service</h2>
+                <p>Boost your preparation with PreMium Nexus Testing Service's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2>Quiz Access</h2>
+            <p>A Quiz Access Code will be sent to your registered mobile number after we receive and verify your payment.</p>
+
+            <div class="password-container input-container">
+                <input type="password" id="quizAccessFinal" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessFinal"></i>
+            </div>
+            
+            <button class="btn btn-primary" onclick="accessQuiz()">
+                <span>Access Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div id="final-quiz-error-box" class="error-box">
+                Invalid quiz access code.
+            </div>
+        </div>
+        
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2>Unlock Your Potential with PreMium Nexus Testing Service</h2>
+                <p>Boost your preparation with PreMium Nexus Testing Service's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span>Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span>Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title">Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-skip" onclick="navigateQuestion('skip')">
+                    <i class="fas fa-forward"></i> Skip
+                </button>
+                <button class="nav-btn btn-out-of-syllabus" onclick="markOutOfSyllabus()">
+                    <i class="fas fa-ban"></i> Out of Syllabus
+                </button>
+                <button class="nav-btn btn-reasoning" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="result-card">
+                <h2>Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2>Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2>All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <!-- JavaScript will be inserted here -->
+</body>
+</html>
+                            </textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-file-code"></i>
+                            <h4 class="card-title">JavaScript Code</h4>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="js-input" placeholder="Paste your JavaScript code here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title"><i class="fas fa-file-export"></i> Output</h3>
+                        <div class="panel-actions">
+                            <button class="btn btn-success" id="copy-merged-btn">
+                                <i class="fas fa-copy"></i> Copy Code
+                            </button>
+                            <button class="btn btn-warning" id="download-merged-btn">
+                                <i class="fas fa-download"></i> Download HTML
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="combined-output" readonly placeholder="The merged code will appear here..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="generate-tab">
+            <div class="panel fade-in">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-gears"></i> Generate from MCQs</h3>
+                    <div class="panel-actions">
+                        <button class="btn btn-primary" id="generate-js-btn">
+                            <i class="fas fa-cogs"></i> Generate JavaScript
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-question-circle"></i>
+                            <h4 class="card-title">MCQ Input</h4>
+                        </div>
+                        <div class="form-group">
+                            <label for="mcq-input">Paste your MCQs (multiple formats supported)</label>
+                            <textarea id="mcq-input" placeholder="Paste your MCQs here. Supported formats:
+
+Format 1:
+Q: What is the main nitrogenous waste excreted by humans?
+a) Ammonia
+b) Urea
+c) Uric acid
+d) Creatinine
+Correct Answer: b
+Reasoning: Humans are ureotelic organisms and excrete urea as the main nitrogenous waste.
+
+Format 2:
+1. Question: What is the common name for (CH3)3COH?
+a) n-Butyl alcohol
+b) sec-Butyl alcohol
+c) Isobutyl alcohol
+d) tert-Butyl alcohol
+Correct Option: d) tert-Butyl alcohol
+Reason For Correct Option: An alcohol where the OH group is attached to a tertiary carbon is called a tertiary alcohol.
+
+Format 3:
+**2. In physics, which of the following is a unit of electrical resistance?**
+a) Volt
+b) Ampere
+c) Ohm
+d) Watt
+**Correct Option: c) Ohm**
+**Reason:** The ohm (symbol: Ω) is the derived SI unit of electrical resistance.
+
+Format 4:
+Q1.Which planet is known as the Red Planet?
+A). Venus
+B). Mars
+C). Jupiter
+D). Saturn
+Correct Option: B
+Reason: Mars is called the Red Planet due to its reddish appearance caused by iron oxide on its surface.
+
+Format 5:
+**2). Which planet is known as the Red Planet?
+**A). Venus
+**B). Mars
+**C). Jupiter
+**D). Saturn
+**Correct Option: B
+**Reason: Mars is called the Red Planet due to its reddish appearance caused by iron oxide on its surface"></textarea>
+                        </div>
+                        
+                        <div id="mcq-preview" class="preview-container">
+                            <div class="preview-header">
+                                <span>MCQ Preview</span>
+                                <span id="question-count">0 Questions</span>
+                            </div>
+                            <div class="mcq-preview" id="mcq-preview-content">
+                                <div style="padding: 15px; text-align: center; color: #6c757d;">
+                                    <i class="fas fa-inbox" style="font-size: 2.5rem; margin-bottom: 10px;"></i>
+                                    <p>No MCQs to preview. Paste some questions to see a preview.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-code"></i>
+                            <h4 class="card-title">Generated JavaScript</h4>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="generated-js-output" readonly placeholder="The generated JavaScript code will appear here..."></textarea>
+                        </div>
+                        
+                        <div class="panel-actions">
+                            <button class="btn btn-success" id="copy-js-btn">
+                                <i class="fas fa-copy"></i> Copy JavaScript
+                            </button>
+                            <button class="btn btn-warning" id="download-js-btn">
+                                <i class="fas fa-download"></i> Download JavaScript
+                            </button>
+                            <button class="btn btn-info" id="generate-complete-btn">
+                                <i class="fas fa-bolt"></i> Generate Complete HTML
+                            </button>
+                        </div>
+                        
+                        <div id="complete-status" class="status-message"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="preview-tab">
+            <div class="panel fade-in">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-eye"></i> Quiz Preview</h3>
+                    <div class="panel-actions">
+                        <button class="btn btn-primary" id="preview-signin">
+                            <i class="fas fa-sign-in-alt"></i> Sign In Page
+                        </button>
+                        <button class="btn btn-primary" id="preview-quiz">
+                            <i class="fas fa-question-circle"></i> Quiz Page
+                        </button>
+                        <button class="btn btn-primary" id="preview-results">
+                            <i class="fas fa-chart-bar"></i> Results Page
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="preview-container">
+                    <div class="preview-header">
+                        <span>Quiz Preview</span>
+                        <span id="preview-page-name">Sign In Page</span>
+                    </div>
+                    <iframe class="preview-frame" id="preview-frame" srcdoc=""></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 PreMium Nexus Testing Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JSON data for animations and settings
+        const appConfig = {
+            animations: {
+                fadeIn: "fade-in",
+                slideIn: "slide-in",
+                welcome: {
+                    duration: 5000,
+                    easing: "ease-out"
+                }
+            },
+            colors: {
+                primary: "#1a56db",
+                secondary: "#0ea5e9",
+                accent: "#10b981",
+                light: "#f8fafc",
+                dark: "#1e3a8a"
+            },
+            settings: {
+                quizId: "PreMium-001",
+                quizSubject: "English Grammar",
+                devPassword: "Dev-PDA-001",
+                studentPassword: "Student-001",
+                academyName: "PreMium Nexus Testing Service",
+                paymentNumber: "923247012882",
+                paymentAccountHolder: "Account Holder Name",
+                websiteLink: "https://premiumdoctoracademy.com",
+                whatsappContact: "923247012882",
+                whatsappCommunity: "https://whatsapp.com/channel/0029VbBCnMDHAdNVl9hGKJ3B",
+                timePerMcq: 60,
+                markPerMcq: 4,
+                negativeMarking: 1,
+                appScriptUrl: "https://script.google.com/macros/s/AKfycbyt_Ui7bwAl-tGKvonneZbOkYYo6zRlxOhRvCVISSbnX8DGKgpqmrjQ-soQdPBzXM8/exec"
+            },
+            features: [
+                "Code Combination",
+                "MCQ to JS Generation",
+                "Live Preview",
+                "Theme Switching",
+                "Settings Management",
+                "Code Export",
+                "Responsive Design",
+                "Hamburger Menu",
+                "Welcome Animation",
+                "Quick Actions",
+                "Statistics Panel",
+                "Color Customization",
+                "Password Visibility Toggle",
+                "Question Count Tracking",
+                "Code Validation",
+                "Minification",
+                "Bulk Import/Export",
+                "Real-time Preview",
+                "Custom Styling",
+                "Auto-save",
+                "Error Highlighting",
+                "Template Library",
+                "Version Control",
+                "Collaboration Tools"
+            ]
+        };
+
+        // Enhanced MCQ parsing function that supports multiple formats
+        function parseMCQs(text) {
+            const questions = [];
+            const lines = text.split('\n');
+            let currentQuestion = null;
+            let optionIndex = 0;
+            let inReasoning = false;
+            
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                
+                if (!line) {
+                    inReasoning = false;
+                    continue;
+                }
+                
+                // Check for question (supporting multiple formats)
+                if (line.match(/^(\*\*)?(Q:|Question:|\d+\.|\d+\)|Q\d+\.|Q\d+\))(\*\*)?/i)) {
+                    if (currentQuestion) {
+                        questions.push(currentQuestion);
+                    }
+                    
+                    // Extract the question text by removing the numbering/prefix
+                    const questionText = line.replace(/^(\*\*)?(Q:|Question:|\d+\.|\d+\)|Q\d+\.|Q\d+\))(\*\*)?/i, '').replace(/\*\*/g, '').trim();
+                    
+                    currentQuestion = {
+                        question: questionText,
+                        options: [],
+                        correctAnswer: null,
+                        reasoning: ''
+                    };
+                    optionIndex = 0;
+                    inReasoning = false;
+                }
+                // Check for options (a), b), etc.)
+                else if (line.match(/^(\*\*)?[a-d]\)/i) && currentQuestion && !inReasoning) {
+                    const optionText = line.replace(/^(\*\*)?[a-d]\)\s*(\*\*)?/i, '').replace(/\*\*/g, '');
+                    currentQuestion.options.push(optionText);
+                    
+                    // Check if this is marked as correct (with asterisk or other indicators)
+                    if (line.includes('*') || line.toLowerCase().includes('correct')) {
+                        currentQuestion.correctAnswer = optionIndex;
+                    }
+                    optionIndex++;
+                }
+                // Check for options with periods (a., b., etc.)
+                else if (line.match(/^(\*\*)?[a-d]\./i) && currentQuestion && !inReasoning) {
+                    const optionText = line.replace(/^(\*\*)?[a-d]\.\s*(\*\*)?/i, '').replace(/\*\*/g, '');
+                    currentQuestion.options.push(optionText);
+                    
+                    // Check if this is marked as correct
+                    if (line.includes('*') || line.toLowerCase().includes('correct')) {
+                        currentQuestion.correctAnswer = optionIndex;
+                    }
+                    optionIndex++;
+                }
+                // Check for options with parentheses (A)., B)., etc.)
+                else if (line.match(/^(\*\*)?[a-d]\)\./i) && currentQuestion && !inReasoning) {
+                    const optionText = line.replace(/^(\*\*)?[a-d]\)\.\s*(\*\*)?/i, '').replace(/\*\*/g, '');
+                    currentQuestion.options.push(optionText);
+                    
+                    // Check if this is marked as correct
+                    if (line.includes('*') || line.toLowerCase().includes('correct')) {
+                        currentQuestion.correctAnswer = optionIndex;
+                    }
+                    optionIndex++;
+                }
+                // Check for correct answer
+                else if (line.match(/^(\*\*)?(Correct Answer:|Correct Option:|Correct Option|Answer:|Correct:)/i) && currentQuestion) {
+                    // Improved regex to capture the correct answer letter
+                    const match = line.match(/Correct (Answer|Option):?\s*([a-d])/i);
+                    if (match) {
+                        // Convert a->0, b->1, c->2, d->3
+                        currentQuestion.correctAnswer = match[2].toLowerCase().charCodeAt(0) - 97;
+                    } else {
+                        // Try alternative format where answer might be embedded in text
+                        const altMatch = line.match(/([a-d])\)/i);
+                        if (altMatch) {
+                            currentQuestion.correctAnswer = altMatch[1].toLowerCase().charCodeAt(0) - 97;
+                        }
+                    }
+                }
+                // Check for reasoning
+                else if (line.match(/^(\*\*)?(Reasoning:|Reason For Correct Option:|Reason:|Explanation:)/i) && currentQuestion) {
+                    let reasoningText = line.replace(/^(\*\*)?(Reasoning:|Reason For Correct Option:|Reason:|Explanation:)\s*(\*\*)?/i, '').replace(/\*\*/g, '');
+                    currentQuestion.reasoning = reasoningText;
+                    inReasoning = true;
+                    
+                    // Check if the next lines are also part of the reasoning
+                    for (let j = i + 1; j < lines.length; j++) {
+                        const nextLine = lines[j].trim();
+                        if (!nextLine || nextLine.match(/^(Q:|Question:|\d+\.)/)) break;
+                        if (!nextLine.match(/^(Correct Answer:|Correct Option:)/i)) {
+                            currentQuestion.reasoning += ' ' + nextLine.replace(/\*\*/g, '');
+                            i = j; // Skip these lines in the main loop
+                        } else {
+                            break;
+                        }
+                    }
+                }
+                // If we're in a question and the line doesn't match any pattern, add to reasoning if we're in reasoning mode
+                else if (currentQuestion && inReasoning) {
+                    currentQuestion.reasoning += ' ' + line.replace(/\*\*/g, '');
+                }
+                // If we're in a question and the line doesn't match any pattern, and we don't have options yet, add to question
+                else if (currentQuestion && currentQuestion.options.length === 0) {
+                    currentQuestion.question += ' ' + line.replace(/\*\*/g, '');
+                }
+                // If we have options but no correct answer yet, and not in reasoning, assume it's part of the question
+                else if (currentQuestion && currentQuestion.correctAnswer === null && !inReasoning) {
+                    // This might be part of the options if we don't have 4 options yet
+                    if (currentQuestion.options.length < 4 && line.match(/^[e-z]\)/i)) {
+                        // It's an additional option beyond d, which we don't support
+                    } else {
+                        // It's probably part of the question
+                        currentQuestion.question += ' ' + line.replace(/\*\*/g, '');
+                    }
+                }
+            }
+            
+            // Push the last question
+            if (currentQuestion) {
+                questions.push(currentQuestion);
+            }
+            
+            // Ensure all questions have 4 options
+            questions.forEach(q => {
+                while (q.options.length < 4) {
+                    q.options.push(`Option ${String.fromCharCode(65 + q.options.length)}`);
+                }
+                
+                // Ensure correctAnswer is set to a valid index
+                if (q.correctAnswer === null || q.correctAnswer < 0 || q.correctAnswer > 3) {
+                    q.correctAnswer = 0;
+                }
+            });
+            
+            return questions;
+        }
+
+        function generateJavaScriptFromMCQs(mcqs, settings) {
+            const quizId = settings.quizId.replace(/-/g, '_');
+            
+            let jsCode = `// Quiz data - ${settings.quizSubject}
+const quizData_${quizId} = [`;
+
+            mcqs.forEach((q, index) => {
+                jsCode += `
+    {
+        question: "${q.question.replace(/"/g, '\\"')}",
+        options: [`;
+                
+                q.options.forEach((opt, optIndex) => {
+                    jsCode += `
+            "${opt.replace(/"/g, '\\"')}"${optIndex < q.options.length - 1 ? ',' : ''}`;
+                });
+                
+                jsCode += `
+        ],
+        correctAnswer: ${q.correctAnswer !== null ? q.correctAnswer : 0},
+        reasoning: "${q.reasoning ? q.reasoning.replace(/"/g, '\\"') : 'No reasoning provided.'}"
+    }${index < mcqs.length - 1 ? ',' : ''}`;
+            });
+
+            jsCode += `
+];
+
+// Update CSS variables with custom colors
+document.documentElement.style.setProperty('--primary-blue', '#1a56db');
+document.documentElement.style.setProperty('--secondary-blue', '#0ea5e9');
+document.documentElement.style.setProperty('--accent-green', '#10b981');
+document.documentElement.style.setProperty('--accent-orange', '#f59e0b');
+document.documentElement.style.setProperty('--accent-red', '#ef4444');
+document.documentElement.style.setProperty('--accent-purple', '#8b5cf6');
+document.documentElement.style.setProperty('--accent-pink', '#ec4899');
+document.documentElement.style.setProperty('--accent-teal', '#14b8a6');
+
+// Global state variables
+const QUIZ_ACCESS_CODE = "${settings.studentPassword}";
+const DEV_ACCESS_CODE = "${settings.devPassword}";
+const ACADEMY_NAME = "${settings.academyName}";
+const PAYMENT_NUMBER = "${settings.paymentNumber}";
+const PAYMENT_ACCOUNT_HOLDER = "${settings.paymentAccountHolder}";
+const QUIZ_SUBJECT = "${settings.quizSubject}";
+const WEBSITE_LINK = "${settings.websiteLink}";
+const WHATSAPP_CONTACT = "${settings.whatsappContact}";
+const WHATSAPP_COMMUNITY = "${settings.whatsappCommunity}";
+const TIME_PER_MCQ = ${settings.timePerMcq};
+const MARK_PER_MCQ = ${settings.markPerMcq};
+const NEGATIVE_MARKING = ${settings.negativeMarking};
+
+let currentQuizId = '${settings.quizId}';
+let quizData = quizData_${quizId};
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let outOfSyllabusQuestions = Array(quizData.length).fill(false);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+
+// DOM elements
+const signinPage = document.getElementById('signin-page');
+const registrationPage = document.getElementById('registration-page');
+const paymentPage = document.getElementById('payment-page');
+const quizAccessPage = document.getElementById('quiz-access-page');
+const quizPage = document.getElementById('quiz-page');
+const resultsPage = document.getElementById('results-page');
+const allMcqsPage = document.getElementById('all-mcqs-page');
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const quizAccessFinalInput = document.getElementById('quizAccessFinal');
+const finalQuizErrorBox = document.getElementById('final-quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const toggleFinalQuizIcon = document.getElementById('toggleQuizAccessFinal');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+
+// Update academy name in the DOM
+document.querySelectorAll('.logo h1, .promo-banner h2').forEach(el => {
+    el.textContent = el.textContent.replace('PreMium Nexus Testing Service', ACADEMY_NAME);
+});
+
+// Update payment details
+const paymentWhatsappLink = document.getElementById('payment-whatsapp-link');
+if (paymentWhatsappLink) {
+    paymentWhatsappLink.href = 'https://wa.me/' + PAYMENT_NUMBER;
+    paymentWhatsappLink.textContent = PAYMENT_NUMBER;
+}
+const paymentAccountHolderEl = document.getElementById('payment-account-holder');
+if (paymentAccountHolderEl) {
+    paymentAccountHolderEl.textContent = PAYMENT_ACCOUNT_HOLDER;
+}
+
+// Event listeners for password visibility
+if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+if (toggleFinalQuizIcon) toggleFinalQuizIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessFinal', 'toggleQuizAccessFinal'));
+
+// Functions
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+function checkDeveloperPassword() {
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        devErrorBox.style.display = 'none';
+        startQuiz('${settings.quizId}', 'Developer');
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function checkQuizAccessCode() {
+    if (quizAccessCodeInput.value === QUIZ_ACCESS_CODE) {
+        quizAccessErrorBox.style.display = 'none';
+        showPage('quiz-access-page');
+    } else {
+        quizAccessErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz() {
+    if (quizAccessFinalInput.value === QUIZ_ACCESS_CODE) {
+        finalQuizErrorBox.style.display = 'none';
+        startQuiz('${settings.quizId}', 'Student');
+    } else {
+        finalQuizErrorBox.style.display = 'block';
+    }
+}
+
+function validateRegistrationForm() {
+    const fields = ['studentName', 'fatherName', 'email', 'mobile'];
+    for (const field of fields) {
+        if (document.getElementById(field).value.trim() === '') {
+            alert('Please fill in all the registration details.');
+            return;
+        }
+    }
+    
+    studentData = {
+        'Student Name': document.getElementById('studentName').value,
+        'Father Name': document.getElementById('fatherName').value,
+        'Email Address': document.getElementById('email').value,
+        'Mobile Number': document.getElementById('mobile').value
+    };
+
+    // Save to local storage
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    showPage('payment-page');
+}
+
+function submitPayment() {
+    // Collect the data from the form fields
+    const transactionId = document.getElementById('transactionId').value;
+    const accountHolderName = document.getElementById('accountHolderName').value;
+    const amountSent = document.getElementById('amountSent').value;
+
+    // Check if the acknowledgment box is checked
+    if (!document.getElementById('acknowledgment').checked) {
+        alert('Please check the acknowledgment box to proceed.');
+        return;
+    }
+
+    // Check for empty fields.
+    if (!transactionId || !accountHolderName || !amountSent) {
+        alert('Please ensure all required fields are filled out.');
+        return;
+    }
+    
+    // Load student data from local storage
+    const studentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    
+    // Combine all data into a single object
+    const formData = {
+        studentName: studentData['Student Name'],
+        fatherName: studentData['Father Name'],
+        email: studentData['Email Address'],
+        mobile: studentData['Mobile Number'],
+        transactionId: transactionId,
+        accountHolderName: accountHolderName,
+        amountSent: amountSent
+    };
+
+    // Replace this URL with the one you copied from Apps Script
+    const appsScriptUrl = '${settings.appScriptUrl}';
+    
+    // Send the data using the fetch API
+    fetch(appsScriptUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams(formData)
+    })
+    .then(response => {
+        // Since we are using 'no-cors', the response is not readable.
+        // We just assume success if the fetch operation completes.
+        console.log('Data sent successfully!');
+        alert("Payment details submitted successfully! You will receive your Quiz Access Code shortly.");
+        showPage('quiz-access-page');
+    })
+    .catch(error => {
+        console.error('Error submitting data:', error);
+        alert("There was an error submitting your details. Please try again or contact support.");
+    });
+}
+
+function startQuiz(quizId, userType) {
+    currentQuizId = quizId;
+    quizData = quizData_${quizId};
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    outOfSyllabusQuestions = Array(quizData.length).fill(false);
+    
+    // Set total time based on time per question
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function initQuiz() {
+    // Set quiz subject and time per MCQ
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    // Set contact links
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = \`Test - ID: \${currentQuizId}\`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = \`\${String(minutes).padStart(2, '0')}:\${String(seconds).padStart(2, '0')}\`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest();
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = \`\${questionTimeLeft}\`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (outOfSyllabusQuestions[index]) {
+            navItem.classList.add('out-of-syllabus');
+        } else {
+            navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = \`\${progress}%\`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = \`\${currentQuestion + 1}. \${question.question}\`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        // Add click listener only if not already answered
+        if (userAnswers[currentQuestion] === null) {
+        optionEl.onclick = () => selectOption(index);
+        } else {
+        // Show visual feedback for already answered questions
+        if (index === userAnswers[currentQuestion]) {
+            optionEl.classList.add(userAnswers[currentQuestion] === question.correctAnswer ? 'correct' : 'incorrect');
+        }
+        }
+        
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = \`\${questionTimeLeft}\`;
+    renderQuestionNav();
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    // Apply visual feedback
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null; // Disable further clicks
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+    });
+
+    renderQuestionNav();
+}
+
+function navigateQuestion(direction) {
+    if (direction === 'next') {
+        currentQuestion = (currentQuestion + 1) % quizData.length;
+    } else if (direction === 'prev') {
+        currentQuestion = (currentQuestion - 1 + quizData.length) % quizData.length;
+    } else if (direction === 'skip') {
+        // Do nothing, just move to the next question
+        currentQuestion = (currentQuestion + 1) % quizData.length;
+    } else {
+        currentQuestion = direction;
+    }
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function markOutOfSyllabus() {
+    outOfSyllabusQuestions[currentQuestion] = true;
+    userAnswers[currentQuestion] = null;
+    renderQuestionNav();
+    navigateQuestion('next');
+}
+
+function submitTest() {
+    if (confirm('Are you sure you want to submit the quiz?')) {
+        clearInterval(totalTimeInterval);
+        clearInterval(questionTimeInterval);
+
+        let correct = 0;
+        let incorrect = 0;
+        let unanswered = 0;
+        let outOfSyllabus = 0;
+
+        quizData.forEach((question, index) => {
+            if (outOfSyllabusQuestions[index]) {
+                outOfSyllabus++;
+            } else if (userAnswers[index] === null) {
+                unanswered++;
+            } else if (userAnswers[index] === question.correctAnswer) {
+                correct++;
+            } else {
+                incorrect++;
+            }
+        });
+
+        const totalQuestions = quizData.length;
+        const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+        const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+        // Load student data from local storage
+        const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+        
+        // Populate student info table
+        let studentInfoHtml = '';
+        for (const [key, value] of Object.entries(savedStudentData)) {
+            studentInfoHtml += \`<tr><td>\${key}</td><td>\${value}</td></tr>\`;
+        }
+        studentInfoTable.innerHTML = studentInfoHtml;
+
+        // Populate quiz results table
+        quizResultsTable.innerHTML = \`
+            <tr><td>Total Questions</td><td>\${totalQuestions}</td></tr>
+            <tr><td>Correct Answers</td><td>\${correct}</td></tr>
+            <tr><td>Incorrect Answers</td><td>\${incorrect}</td></tr>
+            <tr><td>Unanswered</td><td>\${unanswered}</td></tr>
+            <tr><td>Out of Syllabus</td><td>\${outOfSyllabus}</td></tr>
+            <tr><td>Mark Per MCQ</td><td>\${MARK_PER_MCQ}</td></tr>
+            <tr><td>Negative Marking</td><td>\${NEGATIVE_MARKING}</td></tr>
+            <tr><td>Your Score</td><td>\${totalScore} / \${totalMarks}</td></tr>
+        \`;
+
+        showPage('results-page');
+    }
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        // Reset quiz data and state
+        quizData = quizData_${quizId};
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        outOfSyllabusQuestions = Array(quizData.length).fill(false);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectQuestions = quizData.filter((question, index) => 
+        !outOfSyllabusQuestions[index] && 
+        userAnswers[index] !== null && 
+        userAnswers[index] !== question.correctAnswer);
+    
+    if (incorrectQuestions.length === 0) {
+        alert('You have no incorrect questions to retake!');
+        return;
+    }
+    
+    quizData = incorrectQuestions;
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    outOfSyllabusQuestions = Array(quizData.length).fill(false);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_${quizId}.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = \`
+            <div class="question-text">\${index + 1}. \${question.question}</div>
+            <div class="all-mcq-options">
+                \${question.options.map((option, optIndex) => \`
+                    <div class="all-mcq-option \${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        \${option}
+                    </div>
+                \`).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> \${question.reasoning}
+            </div>
+        \`;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}
+
+// Initial state
+showPage('signin-page');
+`;
+
+            return jsCode;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the application
+            initApp();
+            
+            function initApp() {
+                // Set up event listeners for welcome screen
+                document.getElementById('start-btn').addEventListener('click', () => {
+                    document.getElementById('welcome-overlay').classList.add('hidden');
+                });
+                
+                // Hide welcome animation after delay
+                setTimeout(() => {
+                    document.getElementById('welcome-overlay').classList.add('hidden');
+                }, appConfig.animations.welcome.duration);
+                
+                // Set up tab navigation
+                setupTabs();
+                
+                // Set up event listeners
+                setupEventListeners();
+                
+                // Load saved settings
+                loadSettings();
+                
+                // Apply animations
+                applyAnimations();
+                
+                // Initialize stats
+                updateStats();
+            }
+            
+            function setupTabs() {
+                const tabButtons = document.querySelectorAll('.nav-btn[data-tab]');
+                const tabContents = document.querySelectorAll('.tab-content');
+                
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabId = button.getAttribute('data-tab');
+                        
+                        // Update active tab button
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                        
+                        // Show active content
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        document.getElementById(`${tabId}-tab`).classList.add('active');
+                        
+                        // If preview tab is selected, update the preview
+                        if (tabId === 'preview') {
+                            updatePreview();
+                        }
+                    });
+                });
+            }
+            
+            function setupEventListeners() {
+                // Hamburger menu toggle
+                document.getElementById('menu-toggle').addEventListener('click', toggleMenu);
+                
+                // Theme toggle
+                document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+                
+                // Settings toggle
+                document.getElementById('settings-toggle').addEventListener('click', toggleSettings);
+                document.getElementById('save-settings-btn').addEventListener('click', saveSettings);
+                
+                // Color picker updates
+                document.getElementById('primary-color').addEventListener('input', updateColorPreview);
+                document.getElementById('secondary-color').addEventListener('input', updateColorPreview);
+                document.getElementById('accent-color').addEventListener('input', updateColorPreview);
+                
+                // Merge code functionality
+                document.getElementById('merge-btn').addEventListener('click', mergeCode);
+                
+                // Copy and download buttons
+                document.getElementById('copy-merged-btn').addEventListener('click', copyMergedCode);
+                document.getElementById('download-merged-btn').addEventListener('click', downloadMergedCode);
+                
+                // Generate from MCQs
+                document.getElementById('generate-js-btn').addEventListener('click', generateJavaScript);
+                document.getElementById('mcq-input').addEventListener('input', updateMcqPreview);
+                
+                // Copy and download JavaScript
+                document.getElementById('copy-js-btn').addEventListener('click', copyJavaScript);
+                document.getElementById('download-js-btn').addEventListener('click', downloadJavaScript);
+                document.getElementById('generate-complete-btn').addEventListener('click', generateCompleteHTML);
+                
+                // Preview buttons
+                document.getElementById('preview-signin').addEventListener('click', () => updatePreview('signin'));
+                document.getElementById('preview-quiz').addEventListener('click', () => updatePreview('quiz'));
+                document.getElementById('preview-results').addEventListener('click', () => updatePreview('results'));
+                
+                // Quick actions
+                document.getElementById('import-questions').addEventListener('click', importQuestions);
+                document.getElementById('export-js').addEventListener('click', downloadJavaScript);
+                document.getElementById('export-html').addEventListener('click', downloadMergedCode);
+                document.getElementById('clear-all').addEventListener('click', clearAll);
+                document.getElementById('validate-code').addEventListener('click', validateCode);
+                document.getElementById('minify-js').addEventListener('click', minifyJS);
+                
+                // Update stats on input
+                document.getElementById('mcq-input').addEventListener('input', updateStats);
+                document.getElementById('js-input').addEventListener('input', updateStats);
+            }
+            
+            function toggleMenu() {
+                const menuToggle = document.getElementById('menu-toggle');
+                const mainNav = document.getElementById('main-nav');
+                
+                menuToggle.classList.toggle('active');
+                mainNav.classList.toggle('active');
+            }
+            
+            function toggleTheme() {
+                document.body.classList.toggle('dark-mode');
+                document.getElementById('theme-toggle').classList.toggle('dark');
+                
+                // Save theme preference
+                localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+            }
+            
+            function toggleSettings() {
+                const settingsPanel = document.getElementById('settings-panel');
+                settingsPanel.classList.toggle('active');
+            }
+            
+            function updateColorPreview() {
+                const primaryColor = document.getElementById('primary-color').value;
+                const secondaryColor = document.getElementById('secondary-color').value;
+                const accentColor = document.getElementById('accent-color').value;
+                
+                document.getElementById('primary-color-preview').style.backgroundColor = primaryColor;
+                document.getElementById('secondary-color-preview').style.backgroundColor = secondaryColor;
+                document.getElementById('accent-color-preview').style.backgroundColor = accentColor;
+            }
+            
+            function saveSettings() {
+                // Get all settings values
+                const settings = {
+                    quizId: document.getElementById('quiz-id-js').value,
+                    quizSubject: document.getElementById('quiz-subject-js').value,
+                    devPassword: document.getElementById('dev-password-js').value,
+                    studentPassword: document.getElementById('student-password-js').value,
+                    academyName: document.getElementById('academy-name-js').value,
+                    paymentNumber: document.getElementById('payment-number-js').value,
+                    paymentAccountHolder: document.getElementById('payment-account-js').value,
+                    websiteLink: document.getElementById('website-link-js').value,
+                    whatsappContact: document.getElementById('whatsapp-contact-js').value,
+                    whatsappCommunity: document.getElementById('whatsapp-community-js').value,
+                    timePerMcq: document.getElementById('time-per-mcq-js').value,
+                    markPerMcq: document.getElementById('mark-per-mcq-js').value,
+                    negativeMarking: document.getElementById('negative-marking-js').value,
+                    appScriptUrl: document.getElementById('appscript-url-js').value,
+                    primaryColor: document.getElementById('primary-color').value,
+                    secondaryColor: document.getElementById('secondary-color').value,
+                    accentColor: document.getElementById('accent-color').value
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('quizSettings', JSON.stringify(settings));
+                
+                // Update CSS variables
+                document.documentElement.style.setProperty('--primary', settings.primaryColor);
+                document.documentElement.style.setProperty('--secondary', settings.secondaryColor);
+                document.documentElement.style.setProperty('--accent', settings.accentColor);
+                
+                // Update color previews
+                updateColorPreview();
+                
+                // Show success message
+                showStatus('Settings saved successfully!', 'success');
+            }
+            
+            function loadSettings() {
+                const savedSettings = localStorage.getItem('quizSettings');
+                const savedTheme = localStorage.getItem('theme');
+                
+                if (savedSettings) {
+                    const settings = JSON.parse(savedSettings);
+                    
+                    // Apply saved settings to form
+                    document.getElementById('quiz-id-js').value = settings.quizId || appConfig.settings.quizId;
+                    document.getElementById('quiz-subject-js').value = settings.quizSubject || appConfig.settings.quizSubject;
+                    document.getElementById('dev-password-js').value = settings.devPassword || appConfig.settings.devPassword;
+                    document.getElementById('student-password-js').value = settings.studentPassword || appConfig.settings.studentPassword;
+                    document.getElementById('academy-name-js').value = settings.academyName || appConfig.settings.academyName;
+                    document.getElementById('payment-number-js').value = settings.paymentNumber || appConfig.settings.paymentNumber;
+                    document.getElementById('payment-account-js').value = settings.paymentAccountHolder || appConfig.settings.paymentAccountHolder;
+                    document.getElementById('website-link-js').value = settings.websiteLink || appConfig.settings.websiteLink;
+                    document.getElementById('whatsapp-contact-js').value = settings.whatsappContact || appConfig.settings.whatsappContact;
+                    document.getElementById('whatsapp-community-js').value = settings.whatsappCommunity || appConfig.settings.whatsappCommunity;
+                    document.getElementById('time-per-mcq-js').value = settings.timePerMcq || appConfig.settings.timePerMcq;
+                    document.getElementById('mark-per-mcq-js').value = settings.markPerMcq || appConfig.settings.markPerMcq;
+                    document.getElementById('negative-marking-js').value = settings.negativeMarking || appConfig.settings.negativeMarking;
+                    document.getElementById('appscript-url-js').value = settings.appScriptUrl || appConfig.settings.appScriptUrl;
+                    document.getElementById('primary-color').value = settings.primaryColor || appConfig.colors.primary;
+                    document.getElementById('secondary-color').value = settings.secondaryColor || appConfig.colors.secondary;
+                    document.getElementById('accent-color').value = settings.accentColor || appConfig.colors.accent;
+                    
+                    // Update color previews
+                    updateColorPreview();
+                    
+                    // Apply color settings to CSS variables
+                    document.documentElement.style.setProperty('--primary', settings.primaryColor || appConfig.colors.primary);
+                    document.documentElement.style.setProperty('--secondary', settings.secondaryColor || appConfig.colors.secondary);
+                    document.documentElement.style.setProperty('--accent', settings.accentColor || appConfig.colors.accent);
+                }
+                
+                // Apply saved theme
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                    document.getElementById('theme-toggle').classList.add('dark');
+                }
+            }
+            
+            function applyAnimations() {
+                // Add animations to elements
+                const panels = document.querySelectorAll('.panel');
+                const cards = document.querySelectorAll('.card');
+                
+                panels.forEach((panel, index) => {
+                    panel.style.animationDelay = `${index * 0.1}s`;
+                    panel.classList.add(appConfig.animations.fadeIn);
+                });
+                
+                cards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.15}s`;
+                    card.classList.add(appConfig.animations.slideIn);
+                });
+            }
+            
+            function mergeCode() {
+                const htmlCssCode = document.getElementById('html-css-input').value;
+                const jsCode = document.getElementById('js-input').value;
+                
+                // Combine the code by replacing the placeholder comment
+                const mergedCode = htmlCssCode.replace('<!-- JavaScript will be inserted here -->', `<script>\n${jsCode}\n<\/script>`);
+                document.getElementById('combined-output').value = mergedCode;
+                
+                showStatus('Code merged successfully!', 'success');
+                updateStats();
+            }
+            
+            function copyMergedCode() {
+                const output = document.getElementById('combined-output');
+                output.select();
+                document.execCommand('copy');
+                
+                showStatus('Merged code copied to clipboard!', 'success');
+            }
+            
+            function downloadMergedCode() {
+                const output = document.getElementById('combined-output').value;
+                const blob = new Blob([output], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'quiz.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showStatus('HTML file downloaded successfully!', 'success');
+            }
+            
+            function updateMcqPreview() {
+                const mcqText = document.getElementById('mcq-input').value;
+                const questions = parseMCQs(mcqText);
+                const questionCount = questions.length;
+                document.getElementById('question-count').textContent = `${questionCount} Questions`;
+                
+                if (questionCount > 0) {
+                    let previewHTML = '<div class="mcq-preview">';
+                    
+                    questions.forEach((question, index) => {
+                        previewHTML += `
+                            <div class="preview-question">
+                                <div class="preview-question-text">${index + 1}. ${question.question}</div>
+                                <div class="preview-options">`;
+                        
+                        question.options.forEach((option, optIndex) => {
+                            const isCorrect = optIndex === question.correctAnswer;
+                            previewHTML += `<div class="preview-option ${isCorrect ? 'preview-correct' : ''}">${String.fromCharCode(65 + optIndex)}) ${option}</div>`;
+                        });
+                        
+                        previewHTML += `
+                                </div>
+                                <div class="preview-reasoning">${question.reasoning || 'No reasoning provided.'}</div>
+                            </div>`;
+                    });
+                    
+                    previewHTML += '</div>';
+                    document.getElementById('mcq-preview-content').innerHTML = previewHTML;
+                } else {
+                    document.getElementById('mcq-preview-content').innerHTML = `
+                        <div style="padding: 15px; text-align: center; color: #6c757d;">
+                            <i class="fas fa-inbox" style="font-size: 2.5rem; margin-bottom: 10px;"></i>
+                            <p>No MCQs to preview. Paste some questions to see a preview.</p>
+                        </div>
+                    `;
+                }
+                
+                updateStats();
+            }
+            
+            function generateJavaScript() {
+                const mcqText = document.getElementById('mcq-input').value;
+                const questions = parseMCQs(mcqText);
+                
+                if (questions.length === 0) {
+                    showStatus('No valid MCQs found. Please check your input format.', 'error');
+                    return;
+                }
+                
+                // Get settings values
+                const settings = {
+                    quizId: document.getElementById('quiz-id-js').value,
+                    quizSubject: document.getElementById('quiz-subject-js').value,
+                    devPassword: document.getElementById('dev-password-js').value,
+                    studentPassword: document.getElementById('student-password-js').value,
+                    academyName: document.getElementById('academy-name-js').value,
+                    paymentNumber: document.getElementById('payment-number-js').value,
+                    paymentAccountHolder: document.getElementById('payment-account-js').value,
+                    websiteLink: document.getElementById('website-link-js').value,
+                    whatsappContact: document.getElementById('whatsapp-contact-js').value,
+                    whatsappCommunity: document.getElementById('whatsapp-community-js').value,
+                    timePerMcq: document.getElementById('time-per-mcq-js').value,
+                    markPerMcq: document.getElementById('mark-per-mcq-js').value,
+                    negativeMarking: document.getElementById('negative-marking-js').value,
+                    appScriptUrl: document.getElementById('appscript-url-js').value
+                };
+                
+                const jsCode = generateJavaScriptFromMCQs(questions, settings);
+                document.getElementById('generated-js-output').value = jsCode;
+                
+                showStatus('JavaScript generated successfully!', 'success');
+                updateStats();
+            }
+            
+            function copyJavaScript() {
+                const output = document.getElementById('generated-js-output');
+                output.select();
+                document.execCommand('copy');
+                
+                showStatus('JavaScript code copied to clipboard!', 'success');
+            }
+            
+            function downloadJavaScript() {
+                const output = document.getElementById('generated-js-output').value;
+                const blob = new Blob([output], { type: 'application/javascript' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'quiz-data.js';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showStatus('JavaScript file downloaded successfully!', 'success');
+            }
+            
+            function generateCompleteHTML() {
+                const jsCode = document.getElementById('generated-js-output').value;
+                
+                if (!jsCode) {
+                    showStatus('Please generate JavaScript first.', 'error');
+                    return;
+                }
+                
+                const htmlCssCode = document.getElementById('html-css-input').value;
+                const mergedCode = htmlCssCode.replace('<!-- JavaScript will be inserted here -->', `<script>\n${jsCode}\n<\/script>`);
+                document.getElementById('combined-output').value = mergedCode;
+                
+                // Switch to the combine tab
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector('[data-tab="combine"]').classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                document.getElementById('combine-tab').classList.add('active');
+                
+                showStatus('Complete HTML with JavaScript generated!', 'success');
+                updateStats();
+            }
+            
+            function updatePreview(page = 'signin') {
+                const htmlCssCode = document.getElementById('html-css-input').value;
+                const jsCode = document.getElementById('js-input').value || document.getElementById('generated-js-output').value;
+                let mergedCode = htmlCssCode;
+                
+                if (jsCode) {
+                    mergedCode = htmlCssCode.replace('<!-- JavaScript will be inserted here -->', `<script>\n${jsCode}\n<\/script>`);
+                }
+                
+                document.getElementById('preview-page-name').textContent = `${page.charAt(0).toUpperCase() + page.slice(1)} Page`;
+                
+                // Create a simple script to show the specific page
+                const pageScript = `
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            showPage('${page}-page');
+                        });
+                    <\/script>
+                `;
+                
+                mergedCode = mergedCode.replace('</body>', `${pageScript}</body>`);
+                document.getElementById('preview-frame').srcdoc = mergedCode;
+            }
+            
+            function showStatus(message, type) {
+                const statusEl = document.getElementById('complete-status');
+                statusEl.textContent = message;
+                statusEl.className = 'status-message';
+                statusEl.classList.add(type === 'success' ? 'status-success' : 'status-error');
+                statusEl.style.display = 'block';
+                
+                // Auto hide after 5 seconds
+                setTimeout(() => {
+                    statusEl.style.display = 'none';
+                }, 5000);
+            }
+            
+            function updateStats() {
+                // Update question count
+                const mcqText = document.getElementById('mcq-input').value;
+                const questions = parseMCQs(mcqText);
+                document.getElementById('total-questions').textContent = questions.length;
+                
+                // Update JS lines count
+                const jsCode = document.getElementById('js-input').value || document.getElementById('generated-js-output').value;
+                const jsLines = jsCode.split('\n').length;
+                document.getElementById('js-lines').textContent = jsLines;
+                
+                // Update HTML lines count
+                const htmlCode = document.getElementById('html-css-input').value;
+                const htmlLines = htmlCode.split('\n').length;
+                document.getElementById('html-lines').textContent = htmlLines;
+                
+                // Update CSS lines count (approximate)
+                const cssCode = htmlCode.match(/<style>([\s\S]*?)<\/style>/);
+                const cssLines = cssCode ? cssCode[1].split('\n').length : 0;
+                document.getElementById('css-lines').textContent = cssLines;
+            }
+            
+            function importQuestions() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.txt,.csv,.json';
+                input.onchange = e => {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('mcq-input').value = e.target.result;
+                        updateMcqPreview();
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+                
+                showStatus('Import questions feature activated!', 'success');
+            }
+            
+            function clearAll() {
+                if (confirm('Are you sure you want to clear all inputs?')) {
+                    document.getElementById('mcq-input').value = '';
+                    document.getElementById('js-input').value = '';
+                    document.getElementById('generated-js-output').value = '';
+                    document.getElementById('combined-output').value = '';
+                    updateMcqPreview();
+                    updateStats();
+                    
+                    showStatus('All inputs cleared!', 'success');
+                }
+            }
+            
+            function validateCode() {
+                try {
+                    const jsCode = document.getElementById('js-input').value;
+                    if (jsCode) {
+                        new Function(jsCode);
+                        showStatus('JavaScript code is valid!', 'success');
+                    } else {
+                        showStatus('No JavaScript code to validate.', 'error');
+                    }
+                } catch (e) {
+                    showStatus('JavaScript code has errors: ' + e.message, 'error');
+                }
+            }
+            
+            function minifyJS() {
+                const jsCode = document.getElementById('js-input').value;
+                if (jsCode) {
+                    const minified = jsCode
+                        .replace(/\/\/.*$/gm, '')
+                        .replace(/\/\*[\s\S]*?\*\//g, '')
+                        .replace(/\s+/g, ' ')
+                        .replace(/\s*([=+\-*\/%&|^~<>(){}[\].,:;?])\s*/g, '$1')
+                        .trim();
+                    
+                    document.getElementById('js-input').value = minified;
+                    showStatus('JavaScript code minified!', 'success');
+                } else {
+                    showStatus('No JavaScript code to minify.', 'error');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
